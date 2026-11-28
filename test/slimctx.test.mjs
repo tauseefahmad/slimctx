@@ -282,3 +282,13 @@ test('truncate keeps section headers from the omitted middle', () => {
   assert.match(text, /lines omitted/);
   assert.ok(text.split('\n').length < lines.length * 0.7);
 });
+
+test('ls -l keeps size and modification date, drops perms/owner', () => {
+  const rows = Array.from({ length: 14 }, (_, i) => `-rw-r--r-- 1 user 197609 ${100 + i} Nov ${10 + i} 18:0${i % 10} session-${i}.json`);
+  const input = ['total 30', 'drwxr-xr-x 1 user 197609    0 Nov 23 21:37 .', 'drwxr-xr-x 1 user 197609    0 Nov 23 21:37 stash', ...rows].join('\n');
+  const { text, passes } = compressText(input, { command: 'ls -la', cfg });
+  assert.ok(passes.includes('ls'));
+  assert.match(text, /^stash\/  Nov 23 21:37$/m);
+  assert.match(text, /^session-3\.json  103  Nov 13 18:03$/m);
+  assert.doesNotMatch(text, /rw-r--r--|197609/);
+});

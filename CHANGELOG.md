@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.4 — 2026-11-28
+
+- ls -l output now keeps each file's modification date (and size), and listing rows are no longer folded into '… N similar lines', so the model sees every file without reopening the stash
+
 ## 0.1.3 — 2026-10-28
 
 - Explicit reads and greps rewritten by rtk's hook (rtk read, rtk grep) are now recognised, so slimctx no longer truncates files the model asked to read when both plugins are installed
