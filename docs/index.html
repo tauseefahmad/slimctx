@@ -103,11 +103,11 @@ claude plugin install slimctx@slimctx</code></pre>
 <div class="table-wrap"><table>
 <thead><tr><th>command</th><th class="n">raw</th><th class="n">rtk</th><th class="n">slimctx</th></tr></thead>
 <tbody>
-<tr><td>git log -40</td><td class="n">16,526</td><td class="n">4,263</td><td class="n">1,835</td></tr>
+<tr><td>git log -40</td><td class="n">16,526</td><td class="n">4,261</td><td class="n">1,835</td></tr>
 <tr><td>git diff HEAD~3</td><td class="n">50,456</td><td class="n">11,719</td><td class="n">4,995</td></tr>
 <tr><td>ls -la</td><td class="n">6,628</td><td class="n">2,550</td><td class="n">1,092</td></tr>
 <tr><td>find . -name "*.mjs"</td><td class="n">24,339</td><td class="n">—</td><td class="n">1,420</td></tr>
-<tr><td>gh api …/issues (JSON)</td><td class="n">40,893</td><td class="n">40,893</td><td class="n">11,008</td></tr>
+<tr><td>gh api …/issues (JSON)</td><td class="n">32,280</td><td class="n">32,280</td><td class="n">9,381</td></tr>
 <tr><td>git status</td><td class="n">275</td><td class="n">147</td><td class="n">213</td></tr>
 </tbody></table></div>
 <p>Estimated tokens. rtk does better on short <code>git status</code>; slimctx does better on long output, and keeps the original recoverable. Full table and method are in the <a href="https://github.com/tauseefahmad/slimctx#benchmark-slimctx-vs-rtk-on-real-output">README</a>.</p>

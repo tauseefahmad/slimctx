@@ -175,6 +175,7 @@ test('outline-first: first whole-file Read denied with outline, second allowed',
   assert.match(first.hookSpecificOutput.permissionDecisionReason, /async findAll/);
   assert.equal(onClaudePre(p), null);
   assert.equal(onClaudePre({ ...p, session_id: 'o2', tool_input: { file_path: file, offset: 10, limit: 50 } }), null);
+  assert.equal(onClaudePre({ ...p, session_id: 'o3', tool_input: { file_path: file, allow_large: true } }), null);
 });
 
 test('wrapCommand: only simple noisy commands, cd prefix kept', () => {

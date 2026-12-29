@@ -25,7 +25,7 @@ claude plugin install slimctx@slimctx
 | **Lossless recovery.** The full original is saved and the footer names the file. The model reads it with Read/grep; there is no MCP server to install | ✓ | ✓ |
 | **Cross-call dedup.** Identical output seen again (a still-failing test, polling) becomes a one-line pointer | ✓ | ✓ |
 | **Grep/Glob caps.** Per-file match caps; long file lists keep the first 120 and a count per directory | `PostToolUse` | n/a (Codex has no such tools) |
-| **Outline-first reads.** A whole-file Read of a code/markdown file ≥ 600 lines returns a symbol outline with line numbers. Repeating the same Read gets the full file | `PreToolUse` deny + reason | n/a |
+| **Outline-first reads.** A whole-file Read of a code/markdown file ≥ 600 lines returns a symbol outline with line numbers. Repeating the same Read, or setting `allow_large`, gets the full file | `PreToolUse` deny + reason | n/a |
 | **Short reply rules.** `lite` (default, ~60 tokens) or `full`, with automatic plain language for warnings and destructive steps | `SessionStart` | `SessionStart` |
 | **Net-win guard.** Output passes through untouched unless the rewrite saves ≥ 80 tokens **and** ≥ 25% | ✓ | ✓ |
 | **`gain` / `audit`.** Savings report; what loads before your first message | `/slimctx:gain`, `/slimctx:audit` | `slimctx gain`, `slimctx audit` |
@@ -36,16 +36,16 @@ claude plugin install slimctx@slimctx
 
 | command | raw | rtk | slimctx | rtk cut | slimctx cut |
 |---|---:|---:|---:|---:|---:|
-| `git log -40` | 16,526 | 4,263 | 1,835 | 74% | 89% |
+| `git log -40` | 16,526 | 4,261 | 1,835 | 74% | 89% |
 | `git status` | 275 | 147 | 213 | 47% | 23% |
 | `git diff HEAD~3` | 50,456 | 11,719 | 4,995 | 77% | 90% |
 | `git show HEAD~1` | 4,305 | 2,465 | 3,679 | 43% | 15% |
 | `npm ls --all` | 114 | 114 | 114 | 0% | 0% |
 | `ls -la` | 6,628 | 2,550 | 1,092 | 62% | 84% |
 | `find . -name "*.mjs"` | 24,339 | — | 1,420 | n/a | 94% |
-| `gh api …/issues?per_page=20` (JSON) | 40,893 | 40,893 | 11,008 | 0% | 73% |
+| `gh api …/issues?per_page=20` (JSON) | 32,280 | 32,280 | 9,381 | 0% | 71% |
 | `node --test <file>` (all passing) | 239 | 239 | 47 | 0% | 80% |
-| **total** | **143,775** | | **24,403** | | **83%** |
+| **total** | **135,162** | | **22,776** | | **83%** |
 
 **Replay on real history.** 339 real Bash results from a month of Claude Code transcripts were replayed through the hook: 0 errors. The saving was only **3%**, for two reasons. First, rtk was already filtering those sessions, so their output was already small. Second, most of the large outputs were deliberate file reads (`cat`, `sed -n`, `head`), and slimctx leaves those alone on purpose. If you already run rtk, slimctx's Bash compression adds little. Its value is everything rtk lacks: recoverable originals, Grep/Glob caps, outline-first reads, dedup, Codex coverage, and the reply-style rules.
 

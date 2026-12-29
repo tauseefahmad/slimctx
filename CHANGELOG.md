@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.5 — 2026-12-29
+
+- Outline-first no longer blocks a Read that sets allow_large: that is an explicit request for the whole file, so it now goes straight through
+
 ## 0.1.4 — 2026-11-28
 
 - ls -l output now keeps each file's modification date (and size), and listing rows are no longer folded into '… N similar lines', so the model sees every file without reopening the stash
