@@ -117,6 +117,8 @@ claude plugin install slimctx@slimctx</code></pre>
 <p>Most tokens in a coding session are tool output. Condense it with slimctx, keep CLAUDE.md short, and clear the context between unrelated tasks.</p>
 <h3>Does it work with Codex?</h3>
 <p>Yes. The same repository is a Codex plugin, and it condenses Bash output there too, including failing commands.</p>
+<h3>How much will it save me?</h3>
+<p>It depends on your commands. The benchmark above covers noisy commands, where it cut 82%. Replaying 30 days of one developer's real sessions, which were mostly deliberate file reads and already filtered by rtk, it cut only 1%. Run <code>/slimctx:gain</code> to see your own number.</p>
 <h3>Is my code sent anywhere?</h3>
 <p>No. Everything runs locally in Node.</p>
 

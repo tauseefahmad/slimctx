@@ -284,6 +284,18 @@ test('truncate keeps section headers from the omitted middle', () => {
   assert.ok(text.split('\n').length < lines.length * 0.7);
 });
 
+test('truncate keeps every error line, but caps warnings', () => {
+  const words = ['alpha', 'bravo', 'carol', 'delta', 'echo'];
+  const log = (msg) => Array.from({ length: 1200 }, (_, i) => (i % 20 === 10 ? `src/${words[i % 3]}${i}.ts: ${msg} '${words[i % 5]}${i}'` : `${words[i % 5]} ${words[(i * 7) % 4]} step ${'x'.repeat(i % 9)} done`)).join('\n');
+  const count = (msg) => {
+    const { text, passes } = compressText(log(msg), { command: 'make', cfg });
+    assert.ok(passes.includes('truncate'));
+    return text.split(msg).length - 1;
+  };
+  assert.equal(count('error TS2304: Cannot find name'), 60);
+  assert.ok(count('warning: unused variable') < 30);
+});
+
 test('ls -l keeps size and modification date, drops perms/owner', () => {
   const rows = Array.from({ length: 14 }, (_, i) => `-rw-r--r-- 1 user 197609 ${100 + i} Nov ${10 + i} 18:0${i % 10} session-${i}.json`);
   const input = ['total 30', 'drwxr-xr-x 1 user 197609    0 Nov 23 21:37 .', 'drwxr-xr-x 1 user 197609    0 Nov 23 21:37 stash', ...rows].join('\n');

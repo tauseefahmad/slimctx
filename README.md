@@ -47,7 +47,7 @@ claude plugin install slimctx@slimctx
 | `node --test <file>` (all passing) | 239 | 239 | 47 | 0% | 80% |
 | **total** | **143,551** | | **25,625** | | **82%** |
 
-**Replay on real history.** 339 real Bash results from a month of Claude Code transcripts were replayed through the hook: 0 errors. The saving was only **3%**, for two reasons. First, rtk was already filtering those sessions, so their output was already small. Second, most of the large outputs were deliberate file reads (`cat`, `sed -n`, `head`), and slimctx leaves those alone on purpose. If you already run rtk, slimctx's Bash compression adds little. Its value is everything rtk lacks: recoverable originals, Grep/Glob caps, outline-first reads, dedup, Codex coverage, and the reply-style rules.
+**Replay on real history.** 1,705 real Bash and PowerShell results from 30 days of Claude Code transcripts (December 2026) were replayed through the hook: 0 errors. The saving was only **1%**, for two main reasons. First, rtk was already filtering those sessions, so their output was already small. Second, most of the large outputs were deliberate file reads (`cat`, `sed -n`, `head`), and slimctx leaves those alone on purpose. If you already run rtk, slimctx's Bash compression adds little. Its value is everything rtk lacks: recoverable originals, Grep/Glob caps, outline-first reads, dedup, Codex coverage, and the reply-style rules.
 
 What the numbers don't show: rtk's figure for a command is what rtk *prints*, and that output is already lossy. slimctx's footer lets the model fetch anything that was cut. Look at the per-command rows, not just the total. A command whose output is already compact (e.g. `npm ls` on a small tree) is passed through, because rewriting it would cost more than it saves.
 
@@ -145,7 +145,7 @@ rtk rewrites known commands before they run. caveman shortens Claude's replies. 
 No. Everything runs locally in Node. There is no network access and no telemetry.
 
 **How much does it save?**
-On the benchmark above, 82% of tool-output tokens. In a session that is mostly file reads, much less. `/slimctx:gain` reports your own numbers.
+On the benchmark above, 82% of tool-output tokens. In a session that is mostly file reads, or one where rtk already filters output, much less: 1% on the replay above. `/slimctx:gain` reports your own numbers.
 
 ## Develop
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.6 — 2026-12-31
+
+- Long output now keeps every error line. Before, a log with many spread-out errors kept only about the first 14-18 from the middle; the 40-line budget now limits only context lines and warnings
+- README and landing page now state the saving on replayed real sessions (1%) next to the benchmark (82%)
+
 ## 0.1.5 — 2026-12-29
 
 - Outline-first no longer blocks a Read that sets allow_large: that is an explicit request for the whole file, so it now goes straight through
