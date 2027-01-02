@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.7 — 2027-01-02
+
+- JSON output from a command with an explicit --limit N (or -L N) of 30 or less now keeps every array item up to N, so a list the model asked for is no longer sampled down to 4 items
+- README and landing page: real-session replay saving updated to under 1%
+
 ## 0.1.6 — 2026-12-31
 
 - Long output now keeps every error line. Before, a log with many spread-out errors kept only about the first 14-18 from the middle; the 40-line budget now limits only context lines and warnings

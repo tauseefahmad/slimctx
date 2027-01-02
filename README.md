@@ -47,7 +47,7 @@ claude plugin install slimctx@slimctx
 | `node --test <file>` (all passing) | 239 | 239 | 47 | 0% | 80% |
 | **total** | **143,551** | | **25,625** | | **82%** |
 
-**Replay on real history.** 1,705 real Bash and PowerShell results from 30 days of Claude Code transcripts (December 2026) were replayed through the hook: 0 errors. The saving was only **1%**, for two main reasons. First, rtk was already filtering those sessions, so their output was already small. Second, most of the large outputs were deliberate file reads (`cat`, `sed -n`, `head`), and slimctx leaves those alone on purpose. If you already run rtk, slimctx's Bash compression adds little. Its value is everything rtk lacks: recoverable originals, Grep/Glob caps, outline-first reads, dedup, Codex coverage, and the reply-style rules.
+**Replay on real history.** 1,737 real Bash and PowerShell results from Claude Code transcripts active in the 30 days to 2 January 2027 were replayed through the hook: 0 errors. The saving was **under 1%** (0.4%), for two main reasons. First, rtk was already filtering those sessions, so their output was already small. Second, most of the large outputs were deliberate file reads (`cat`, `sed -n`, `head`), and slimctx leaves those alone on purpose. If you already run rtk, slimctx's Bash compression adds little. Its value is everything rtk lacks: recoverable originals, Grep/Glob caps, outline-first reads, dedup, Codex coverage, and the reply-style rules.
 
 What the numbers don't show: rtk's figure for a command is what rtk *prints*, and that output is already lossy. slimctx's footer lets the model fetch anything that was cut. Look at the per-command rows, not just the total. A command whose output is already compact (e.g. `npm ls` on a small tree) is passed through, because rewriting it would cost more than it saves.
 
@@ -119,7 +119,7 @@ The facts these choices rest on (checked against the docs on 2026-10-22):
 
 ## Limits (honest list)
 
-- Explicit reads (`cat`, `sed -n`, `head`, `tail`, `jq`, …) are never condensed: the model asked for those bytes.
+- Explicit reads (`cat`, `sed -n`, `head`, `tail`, `jq`, …) are never condensed: the model asked for those bytes. Likewise, a command with `--limit` (or `-L`) of 30 or less keeps every JSON array item up to that number.
 - Token counts are estimates from a word/punctuation heuristic, not a real tokenizer, so compare relative numbers.
 - Condensing only changes what the model sees. The command has already run, and OpenTelemetry/analytics still record the original.
 - Claude Code: the pre-run wrapper only touches simple commands (no pipes, `;`, `&&` except a leading `cd x &&`, redirects or `$()`), so a failing `npm test | tail` still reaches the model raw. A wrapped command's output is captured, not streamed, and a timeout kills it before anything is printed.
@@ -145,7 +145,7 @@ rtk rewrites known commands before they run. caveman shortens Claude's replies. 
 No. Everything runs locally in Node. There is no network access and no telemetry.
 
 **How much does it save?**
-On the benchmark above, 82% of tool-output tokens. In a session that is mostly file reads, or one where rtk already filters output, much less: 1% on the replay above. `/slimctx:gain` reports your own numbers.
+On the benchmark above, 82% of tool-output tokens. In a session that is mostly file reads, or one where rtk already filters output, much less: under 1% on the replay above. `/slimctx:gain` reports your own numbers.
 
 ## Develop
 

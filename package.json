@@ -1,6 +1,6 @@
 {
   "name": "slimctx",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "Lossless-by-default token reduction for Claude Code and Codex",
   "type": "module",
   "bin": {

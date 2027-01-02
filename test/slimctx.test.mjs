@@ -305,3 +305,15 @@ test('ls -l keeps size and modification date, drops perms/owner', () => {
   assert.match(text, /^session-3\.json  103  Nov 13 18:03$/m);
   assert.doesNotMatch(text, /rw-r--r--|197609/);
 });
+
+test('json: a small explicit --limit keeps every item, a large one is still sampled', () => {
+  const items = JSON.stringify({ total: 116, selected: Array.from({ length: 19 }, (_, i) => ({ key: `job-${i}`, title: 'Data Engineer', deadline: null })) }, null, 2);
+  for (const flag of ['--limit 19', '--limit=19', '-L 19']) {
+    const { text } = compressText(items, { command: `gh x list ${flag} --json key`, cfg });
+    assert.equal(JSON.parse(text).selected.length, 19, flag);
+    assert.ok(text.length < items.length, 'still drops the indentation');
+  }
+  for (const command of ['gh x list --limit 500', 'gh x list --limit 10', 'gh x list']) {
+    assert.match(compressText(items, { command, cfg }).text, /15 more items/, command);
+  }
+});
